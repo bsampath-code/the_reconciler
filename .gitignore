@@ -1,0 +1,78 @@
+# Private challenge inputs. Keep the originals in data/ for local runs.
+**/register_a.csv
+**/register_b.csv
+**/sample_key.csv
+/data/*.csv
+**/*.csv
+
+# Match output and generated candidate/record dumps.
+**/matches.csv
+**/candidate_pairs.csv
+**/record_dump.csv
+/benchmark-output/
+/outputs/
+/artifacts/
+/local_only/
+
+# Record-level reports and data-derived profiles contain identifiable values.
+/reports/*
+!/reports/blocking_benchmark.json
+!/reports/blocking_benchmark.md
+!/reports/blocking_optimization.json
+!/reports/blocking_optimization.md
+!/reports/evaluation_methodology.md
+!/reports/evaluation_report.md
+!/reports/evaluation_results.json
+!/reports/matching_evaluation.json
+!/reports/matching_evaluation.md
+!/reports/nested_evaluation_summary.json
+!/reports/threshold_experiments.csv
+!/reports/PUBLICATION_AUDIT.md
+
+# Extra explicit protections if report allowlist rules change later.
+/reports/error_analysis*
+/reports/data_profile*
+/reports/nested_evaluation_results.json
+/reports/production_benchmark.*
+/reports/production_performance.md
+/reports/environment_diagnostics.md
+/reports/github_actions_benchmark.md
+
+# The private, full-data benchmark workflow is retained locally only.
+/.github/workflows/production-benchmark.yml
+/analysis/inspect_blocking_labels.py
+
+# Python environments, caches, bytecode, and test/tool output.
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+
+# Local credentials and sensitive operational files.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.pkl
+*.pickle
+*.parquet
+*.feather
+
+# OS/editor noise.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

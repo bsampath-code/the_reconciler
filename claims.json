@@ -1,0 +1,29 @@
+{
+  "status": "validation_estimate",
+  "estimate_name": "Five-fold outer / three-fold inner group-aware nested cross-validation",
+  "source": "reports/nested_evaluation_summary.json",
+  "selected_configuration": "all:name_forward:all_features:max_f1",
+  "metrics": {
+    "pooled_precision": 0.966467958271237,
+    "pooled_recall": 0.7865372953305033,
+    "pooled_f1": 0.8672684720829154,
+    "true_positives": 1297,
+    "false_positives": 45,
+    "false_negatives": 352,
+    "macro_precision": 0.9665234745626318,
+    "macro_recall": 0.7865487703785575,
+    "macro_f1": 0.8672228179870093,
+    "macro_candidate_generation_recall": 0.9751423045040066
+  },
+  "validation_methodology": "The full supplied pair-label graph was split into five outer folds by connected component. Inner group folds selected the configuration and thresholds. Outer fold labels were used once per fold for performance estimation.",
+  "limitations": [
+    "The estimate reflects the size and composition of the supplied labels and may not represent unseen registries.",
+    "No confidence interval is reported.",
+    "The score is not a calibrated match probability.",
+    "The complete production pipeline has not been benchmarked on a verified single-core environment; no runtime claim is made."
+  ],
+  "historical_exploratory_result": {
+    "f1": 0.846787479406919,
+    "label": "Exploratory held-out validation result from the earlier configuration search; winner selection used validation and is potentially optimistic. Not the primary estimate."
+  }
+}

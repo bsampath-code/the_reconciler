@@ -1,0 +1,92 @@
+{
+  "status": "nested_cross_validation_validation_estimate",
+  "method": "5-fold outer / 3-fold inner group-aware nested CV; each group is a connected component of the labeled A/B bipartite match graph. Inner OOF results select blocking, fixed weight set, feature subset and threshold. Outer test groups are scored once after choices are frozen.",
+  "dataset": {
+    "registry_a_records": 50000,
+    "registry_b_records": 50000,
+    "labeled_positive_pairs": 1649,
+    "explicit_unmatched_a_records": 920,
+    "connected_components": 2498
+  },
+  "split_design": {
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "endpoint_overlap": false,
+    "selected_configuration": "all:name_forward:all_features:max_f1"
+  },
+  "pooled_oof": {
+    "true_positives": 1297,
+    "false_positives": 45,
+    "false_negatives": 352,
+    "predicted_pairs": 1342,
+    "gold_pairs": 1649,
+    "precision": 0.966467958271237,
+    "recall": 0.7865372953305033,
+    "f1": 0.8672684720829154
+  },
+  "macro_mean": {
+    "precision": 0.9665234745626318,
+    "recall": 0.7865487703785575,
+    "f1": 0.8672228179870093
+  },
+  "macro_candidate_generation_recall": 0.9751423045040066,
+  "folds": [
+    {
+      "outer_fold": 1,
+      "test_positive_pairs": 330,
+      "candidate_recall": 0.9727272727272728,
+      "true_positives": 253,
+      "false_positives": 8,
+      "false_negatives": 77,
+      "precision": 0.9693486590038314,
+      "recall": 0.7666666666666667,
+      "f1": 0.8561759729272419
+    },
+    {
+      "outer_fold": 2,
+      "test_positive_pairs": 330,
+      "candidate_recall": 0.9818181818181818,
+      "true_positives": 254,
+      "false_positives": 14,
+      "false_negatives": 76,
+      "precision": 0.9477611940298507,
+      "recall": 0.7696969696969697,
+      "f1": 0.8494983277591973
+    },
+    {
+      "outer_fold": 3,
+      "test_positive_pairs": 330,
+      "candidate_recall": 0.9696969696969697,
+      "true_positives": 259,
+      "false_positives": 10,
+      "false_negatives": 71,
+      "precision": 0.9628252788104089,
+      "recall": 0.7848484848484848,
+      "f1": 0.8647746243739566
+    },
+    {
+      "outer_fold": 4,
+      "test_positive_pairs": 330,
+      "candidate_recall": 0.9666666666666667,
+      "true_positives": 266,
+      "false_positives": 2,
+      "false_negatives": 64,
+      "precision": 0.9925373134328358,
+      "recall": 0.806060606060606,
+      "f1": 0.8896321070234113
+    },
+    {
+      "outer_fold": 5,
+      "test_positive_pairs": 329,
+      "candidate_recall": 0.9848024316109423,
+      "true_positives": 265,
+      "false_positives": 11,
+      "false_negatives": 64,
+      "precision": 0.9601449275362319,
+      "recall": 0.8054711246200608,
+      "f1": 0.8760330578512396
+    }
+  ],
+  "evaluation_runtime_seconds": 588.7563340998022,
+  "interpretation": "Cross-validated estimates on the supplied labels. They are not calibrated probabilities or a guarantee for unseen data. The raw nested report is excluded from public files because it embeds record-level error analysis."
+}

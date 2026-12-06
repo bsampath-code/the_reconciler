@@ -1,0 +1,1795 @@
+{
+  "evaluation_method": "All 6 experiment configurations are reported. The original ablation matrix was predeclared from prior per-strategy candidate counts. The geography fanout configuration was added only after inspecting development-label misses. No configuration was changed based on validation results. Validation is reported for comparison only; development recall selects the configuration.",
+  "selection_rule": "Highest development candidate recall, then fewer candidate pairs, then shorter full-registry runtime.",
+  "max_pairs_per_block": 2000,
+  "experiment_order": [
+    "all_strategies",
+    "remove_zero_yield",
+    "remove_low_yield_fuzzy",
+    "lean_complementary",
+    "sqlite_candidate_store",
+    "geography_fanout"
+  ],
+  "experiments": [
+    {
+      "name": "all_strategies",
+      "description": "All 23 original complementary blocking strategies.",
+      "strategies": [
+        "exact_name",
+        "core_name",
+        "token",
+        "char_ngram",
+        "prefix",
+        "phonetic",
+        "city_token",
+        "jurisdiction_token",
+        "city_jurisdiction_name",
+        "city_jurisdiction",
+        "city_jurisdiction_year",
+        "city_year",
+        "jurisdiction_year",
+        "incorporation_year",
+        "year_suffix",
+        "city_suffix",
+        "jurisdiction_suffix",
+        "city_jurisdiction_suffix",
+        "address_exact",
+        "address_bigram",
+        "address_token",
+        "abbreviation_signature",
+        "first_last_token"
+      ],
+      "candidate_storage": "memory",
+      "candidate_pairs": 6646159,
+      "cartesian_pairs": 2500000000,
+      "candidate_reduction_percent": 99.73415364,
+      "development": {
+        "gold_pairs": 1314,
+        "covered_pairs": 1283,
+        "missed_pairs": 31,
+        "recall": 0.9764079147640792,
+        "strategy_coverage": {
+          "exact_name": 956,
+          "core_name": 956,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 1122,
+          "phonetic": 0,
+          "city_token": 790,
+          "jurisdiction_token": 1044,
+          "city_jurisdiction_name": 689,
+          "city_jurisdiction": 5,
+          "city_jurisdiction_year": 278,
+          "city_year": 325,
+          "jurisdiction_year": 437,
+          "incorporation_year": 0,
+          "year_suffix": 374,
+          "city_suffix": 57,
+          "jurisdiction_suffix": 22,
+          "city_jurisdiction_suffix": 287,
+          "address_exact": 273,
+          "address_bigram": 273,
+          "address_token": 0,
+          "abbreviation_signature": 880,
+          "first_last_token": 1070
+        },
+        "exclusive_strategy_coverage": {
+          "exact_name": 0,
+          "core_name": 0,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 2,
+          "phonetic": 0,
+          "city_token": 4,
+          "jurisdiction_token": 13,
+          "city_jurisdiction_name": 0,
+          "city_jurisdiction": 0,
+          "city_jurisdiction_year": 0,
+          "city_year": 1,
+          "jurisdiction_year": 2,
+          "incorporation_year": 0,
+          "year_suffix": 1,
+          "city_suffix": 0,
+          "jurisdiction_suffix": 0,
+          "city_jurisdiction_suffix": 6,
+          "address_exact": 0,
+          "address_bigram": 0,
+          "address_token": 0,
+          "abbreviation_signature": 3,
+          "first_last_token": 0
+        }
+      },
+      "validation": {
+        "gold_pairs": 335,
+        "covered_pairs": 325,
+        "missed_pairs": 10,
+        "recall": 0.9701492537313433,
+        "strategy_coverage": {
+          "exact_name": 244,
+          "core_name": 244,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 288,
+          "phonetic": 0,
+          "city_token": 196,
+          "jurisdiction_token": 259,
+          "city_jurisdiction_name": 164,
+          "city_jurisdiction": 3,
+          "city_jurisdiction_year": 74,
+          "city_year": 88,
+          "jurisdiction_year": 102,
+          "incorporation_year": 0,
+          "year_suffix": 95,
+          "city_suffix": 17,
+          "jurisdiction_suffix": 5,
+          "city_jurisdiction_suffix": 66,
+          "address_exact": 47,
+          "address_bigram": 47,
+          "address_token": 0,
+          "abbreviation_signature": 221,
+          "first_last_token": 272
+        },
+        "exclusive_strategy_coverage": {
+          "exact_name": 0,
+          "core_name": 0,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 1,
+          "phonetic": 0,
+          "city_token": 1,
+          "jurisdiction_token": 4,
+          "city_jurisdiction_name": 0,
+          "city_jurisdiction": 0,
+          "city_jurisdiction_year": 0,
+          "city_year": 0,
+          "jurisdiction_year": 0,
+          "incorporation_year": 0,
+          "year_suffix": 1,
+          "city_suffix": 0,
+          "jurisdiction_suffix": 0,
+          "city_jurisdiction_suffix": 2,
+          "address_exact": 0,
+          "address_bigram": 0,
+          "address_token": 0,
+          "abbreviation_signature": 2,
+          "first_last_token": 0
+        }
+      },
+      "runtime_seconds": 35.75106300006155,
+      "peak_process_rss_bytes": 1060872192,
+      "peak_process_rss_mib": 1011.7265625,
+      "per_strategy_generation": {
+        "exact_name": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 22064,
+          "skipped_blocks": 0,
+          "potential_pairs": 24819,
+          "pairs_generated": 24819
+        },
+        "core_name": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 22066,
+          "skipped_blocks": 0,
+          "potential_pairs": 24822,
+          "pairs_generated": 24822
+        },
+        "token": {
+          "block_pair_limit": 2000,
+          "shared_blocks": 1029,
+          "skipped_blocks": 486,
+          "potential_pairs": 177936276,
+          "pairs_generated": 3722
+        },
+        "char_ngram": {
+          "block_pair_limit": 160,
+          "shared_blocks": 1568,
+          "skipped_blocks": 865,
+          "potential_pairs": 1710907843,
+          "pairs_generated": 6591
+        },
+        "prefix": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 10942,
+          "skipped_blocks": 270,
+          "potential_pairs": 20411363,
+          "pairs_generated": 411181
+        },
+        "phonetic": {
+          "block_pair_limit": 500,
+          "shared_blocks": 559,
+          "skipped_blocks": 375,
+          "potential_pairs": 194067974,
+          "pairs_generated": 2958
+        },
+        "city_token": {
+          "block_pair_limit": 500,
+          "shared_blocks": 21102,
+          "skipped_blocks": 980,
+          "potential_pairs": 3213935,
+          "pairs_generated": 506769
+        },
+        "jurisdiction_token": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 5090,
+          "skipped_blocks": 572,
+          "potential_pairs": 15358653,
+          "pairs_generated": 531516
+        },
+        "city_jurisdiction_name": {
+          "block_pair_limit": 500,
+          "shared_blocks": 19901,
+          "skipped_blocks": 831,
+          "potential_pairs": 2704960,
+          "pairs_generated": 491787
+        },
+        "city_jurisdiction": {
+          "block_pair_limit": 40000,
+          "shared_blocks": 110,
+          "skipped_blocks": 59,
+          "potential_pairs": 36768229,
+          "pairs_generated": 189127
+        },
+        "city_jurisdiction_year": {
+          "block_pair_limit": 4000,
+          "shared_blocks": 4598,
+          "skipped_blocks": 0,
+          "potential_pairs": 201327,
+          "pairs_generated": 201327
+        },
+        "city_year": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 4712,
+          "skipped_blocks": 0,
+          "potential_pairs": 240247,
+          "pairs_generated": 240247
+        },
+        "jurisdiction_year": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 710,
+          "skipped_blocks": 0,
+          "potential_pairs": 1145011,
+          "pairs_generated": 1145011
+        },
+        "incorporation_year": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 71,
+          "skipped_blocks": 71,
+          "potential_pairs": 13487614,
+          "pairs_generated": 0
+        },
+        "year_suffix": {
+          "block_pair_limit": 4000,
+          "shared_blocks": 1066,
+          "skipped_blocks": 67,
+          "potential_pairs": 1087234,
+          "pairs_generated": 765914
+        },
+        "city_suffix": {
+          "block_pair_limit": 20000,
+          "shared_blocks": 537,
+          "skipped_blocks": 111,
+          "potential_pairs": 26494113,
+          "pairs_generated": 347361
+        },
+        "jurisdiction_suffix": {
+          "block_pair_limit": 20000,
+          "shared_blocks": 151,
+          "skipped_blocks": 20,
+          "potential_pairs": 97527039,
+          "pairs_generated": 9065
+        },
+        "city_jurisdiction_suffix": {
+          "block_pair_limit": 80000,
+          "shared_blocks": 515,
+          "skipped_blocks": 38,
+          "potential_pairs": 22271407,
+          "pairs_generated": 2994110
+        },
+        "address_exact": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 7462,
+          "skipped_blocks": 0,
+          "potential_pairs": 11056,
+          "pairs_generated": 11056
+        },
+        "address_bigram": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 4494,
+          "skipped_blocks": 264,
+          "potential_pairs": 32592431,
+          "pairs_generated": 283706
+        },
+        "address_token": {
+          "block_pair_limit": 500,
+          "shared_blocks": 475,
+          "skipped_blocks": 475,
+          "potential_pairs": 94969396,
+          "pairs_generated": 0
+        },
+        "abbreviation_signature": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 4033,
+          "skipped_blocks": 251,
+          "potential_pairs": 1093749,
+          "pairs_generated": 545485
+        },
+        "first_last_token": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 17105,
+          "skipped_blocks": 0,
+          "potential_pairs": 130796,
+          "pairs_generated": 130796
+        }
+      }
+    },
+    {
+      "name": "remove_zero_yield",
+      "description": "All strategies except two that produced zero pairs in the prior measured run.",
+      "strategies": [
+        "exact_name",
+        "core_name",
+        "token",
+        "char_ngram",
+        "prefix",
+        "phonetic",
+        "city_token",
+        "jurisdiction_token",
+        "city_jurisdiction_name",
+        "city_jurisdiction",
+        "city_jurisdiction_year",
+        "city_year",
+        "jurisdiction_year",
+        "year_suffix",
+        "city_suffix",
+        "jurisdiction_suffix",
+        "city_jurisdiction_suffix",
+        "address_exact",
+        "address_bigram",
+        "abbreviation_signature",
+        "first_last_token"
+      ],
+      "candidate_storage": "memory",
+      "candidate_pairs": 6646159,
+      "cartesian_pairs": 2500000000,
+      "candidate_reduction_percent": 99.73415364,
+      "development": {
+        "gold_pairs": 1314,
+        "covered_pairs": 1283,
+        "missed_pairs": 31,
+        "recall": 0.9764079147640792,
+        "strategy_coverage": {
+          "exact_name": 956,
+          "core_name": 956,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 1122,
+          "phonetic": 0,
+          "city_token": 790,
+          "jurisdiction_token": 1044,
+          "city_jurisdiction_name": 689,
+          "city_jurisdiction": 5,
+          "city_jurisdiction_year": 278,
+          "city_year": 325,
+          "jurisdiction_year": 437,
+          "incorporation_year": 0,
+          "year_suffix": 374,
+          "city_suffix": 57,
+          "jurisdiction_suffix": 22,
+          "city_jurisdiction_suffix": 287,
+          "address_exact": 273,
+          "address_bigram": 273,
+          "address_token": 0,
+          "abbreviation_signature": 880,
+          "first_last_token": 1070
+        },
+        "exclusive_strategy_coverage": {
+          "exact_name": 0,
+          "core_name": 0,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 2,
+          "phonetic": 0,
+          "city_token": 4,
+          "jurisdiction_token": 13,
+          "city_jurisdiction_name": 0,
+          "city_jurisdiction": 0,
+          "city_jurisdiction_year": 0,
+          "city_year": 1,
+          "jurisdiction_year": 2,
+          "incorporation_year": 0,
+          "year_suffix": 1,
+          "city_suffix": 0,
+          "jurisdiction_suffix": 0,
+          "city_jurisdiction_suffix": 6,
+          "address_exact": 0,
+          "address_bigram": 0,
+          "address_token": 0,
+          "abbreviation_signature": 3,
+          "first_last_token": 0
+        }
+      },
+      "validation": {
+        "gold_pairs": 335,
+        "covered_pairs": 325,
+        "missed_pairs": 10,
+        "recall": 0.9701492537313433,
+        "strategy_coverage": {
+          "exact_name": 244,
+          "core_name": 244,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 288,
+          "phonetic": 0,
+          "city_token": 196,
+          "jurisdiction_token": 259,
+          "city_jurisdiction_name": 164,
+          "city_jurisdiction": 3,
+          "city_jurisdiction_year": 74,
+          "city_year": 88,
+          "jurisdiction_year": 102,
+          "incorporation_year": 0,
+          "year_suffix": 95,
+          "city_suffix": 17,
+          "jurisdiction_suffix": 5,
+          "city_jurisdiction_suffix": 66,
+          "address_exact": 47,
+          "address_bigram": 47,
+          "address_token": 0,
+          "abbreviation_signature": 221,
+          "first_last_token": 272
+        },
+        "exclusive_strategy_coverage": {
+          "exact_name": 0,
+          "core_name": 0,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 1,
+          "phonetic": 0,
+          "city_token": 1,
+          "jurisdiction_token": 4,
+          "city_jurisdiction_name": 0,
+          "city_jurisdiction": 0,
+          "city_jurisdiction_year": 0,
+          "city_year": 0,
+          "jurisdiction_year": 0,
+          "incorporation_year": 0,
+          "year_suffix": 1,
+          "city_suffix": 0,
+          "jurisdiction_suffix": 0,
+          "city_jurisdiction_suffix": 2,
+          "address_exact": 0,
+          "address_bigram": 0,
+          "address_token": 0,
+          "abbreviation_signature": 2,
+          "first_last_token": 0
+        }
+      },
+      "runtime_seconds": 33.77761400002055,
+      "peak_process_rss_bytes": 1060188160,
+      "peak_process_rss_mib": 1011.07421875,
+      "per_strategy_generation": {
+        "exact_name": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 22064,
+          "skipped_blocks": 0,
+          "potential_pairs": 24819,
+          "pairs_generated": 24819
+        },
+        "core_name": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 22066,
+          "skipped_blocks": 0,
+          "potential_pairs": 24822,
+          "pairs_generated": 24822
+        },
+        "token": {
+          "block_pair_limit": 2000,
+          "shared_blocks": 1029,
+          "skipped_blocks": 486,
+          "potential_pairs": 177936276,
+          "pairs_generated": 3722
+        },
+        "char_ngram": {
+          "block_pair_limit": 160,
+          "shared_blocks": 1568,
+          "skipped_blocks": 865,
+          "potential_pairs": 1710907843,
+          "pairs_generated": 6591
+        },
+        "prefix": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 10942,
+          "skipped_blocks": 270,
+          "potential_pairs": 20411363,
+          "pairs_generated": 411181
+        },
+        "phonetic": {
+          "block_pair_limit": 500,
+          "shared_blocks": 559,
+          "skipped_blocks": 375,
+          "potential_pairs": 194067974,
+          "pairs_generated": 2958
+        },
+        "city_token": {
+          "block_pair_limit": 500,
+          "shared_blocks": 21102,
+          "skipped_blocks": 980,
+          "potential_pairs": 3213935,
+          "pairs_generated": 506769
+        },
+        "jurisdiction_token": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 5090,
+          "skipped_blocks": 572,
+          "potential_pairs": 15358653,
+          "pairs_generated": 531516
+        },
+        "city_jurisdiction_name": {
+          "block_pair_limit": 500,
+          "shared_blocks": 19901,
+          "skipped_blocks": 831,
+          "potential_pairs": 2704960,
+          "pairs_generated": 491787
+        },
+        "city_jurisdiction": {
+          "block_pair_limit": 40000,
+          "shared_blocks": 110,
+          "skipped_blocks": 59,
+          "potential_pairs": 36768229,
+          "pairs_generated": 189127
+        },
+        "city_jurisdiction_year": {
+          "block_pair_limit": 4000,
+          "shared_blocks": 4598,
+          "skipped_blocks": 0,
+          "potential_pairs": 201327,
+          "pairs_generated": 201327
+        },
+        "city_year": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 4712,
+          "skipped_blocks": 0,
+          "potential_pairs": 240247,
+          "pairs_generated": 240247
+        },
+        "jurisdiction_year": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 710,
+          "skipped_blocks": 0,
+          "potential_pairs": 1145011,
+          "pairs_generated": 1145011
+        },
+        "year_suffix": {
+          "block_pair_limit": 4000,
+          "shared_blocks": 1066,
+          "skipped_blocks": 67,
+          "potential_pairs": 1087234,
+          "pairs_generated": 765914
+        },
+        "city_suffix": {
+          "block_pair_limit": 20000,
+          "shared_blocks": 537,
+          "skipped_blocks": 111,
+          "potential_pairs": 26494113,
+          "pairs_generated": 347361
+        },
+        "jurisdiction_suffix": {
+          "block_pair_limit": 20000,
+          "shared_blocks": 151,
+          "skipped_blocks": 20,
+          "potential_pairs": 97527039,
+          "pairs_generated": 9065
+        },
+        "city_jurisdiction_suffix": {
+          "block_pair_limit": 80000,
+          "shared_blocks": 515,
+          "skipped_blocks": 38,
+          "potential_pairs": 22271407,
+          "pairs_generated": 2994110
+        },
+        "address_exact": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 7462,
+          "skipped_blocks": 0,
+          "potential_pairs": 11056,
+          "pairs_generated": 11056
+        },
+        "address_bigram": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 4494,
+          "skipped_blocks": 264,
+          "potential_pairs": 32592431,
+          "pairs_generated": 283706
+        },
+        "abbreviation_signature": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 4033,
+          "skipped_blocks": 251,
+          "potential_pairs": 1093749,
+          "pairs_generated": 545485
+        },
+        "first_last_token": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 17105,
+          "skipped_blocks": 0,
+          "potential_pairs": 130796,
+          "pairs_generated": 130796
+        }
+      }
+    },
+    {
+      "name": "remove_low_yield_fuzzy",
+      "description": "All strategies except the character n-gram and phonetic blocks; tests their cost/coverage.",
+      "strategies": [
+        "exact_name",
+        "core_name",
+        "token",
+        "prefix",
+        "city_token",
+        "jurisdiction_token",
+        "city_jurisdiction_name",
+        "city_jurisdiction",
+        "city_jurisdiction_year",
+        "city_year",
+        "jurisdiction_year",
+        "incorporation_year",
+        "year_suffix",
+        "city_suffix",
+        "jurisdiction_suffix",
+        "city_jurisdiction_suffix",
+        "address_exact",
+        "address_bigram",
+        "address_token",
+        "abbreviation_signature",
+        "first_last_token"
+      ],
+      "candidate_storage": "memory",
+      "candidate_pairs": 6639319,
+      "cartesian_pairs": 2500000000,
+      "candidate_reduction_percent": 99.73442724,
+      "development": {
+        "gold_pairs": 1314,
+        "covered_pairs": 1283,
+        "missed_pairs": 31,
+        "recall": 0.9764079147640792,
+        "strategy_coverage": {
+          "exact_name": 956,
+          "core_name": 956,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 1122,
+          "phonetic": 0,
+          "city_token": 790,
+          "jurisdiction_token": 1044,
+          "city_jurisdiction_name": 689,
+          "city_jurisdiction": 5,
+          "city_jurisdiction_year": 278,
+          "city_year": 325,
+          "jurisdiction_year": 437,
+          "incorporation_year": 0,
+          "year_suffix": 374,
+          "city_suffix": 57,
+          "jurisdiction_suffix": 22,
+          "city_jurisdiction_suffix": 287,
+          "address_exact": 273,
+          "address_bigram": 273,
+          "address_token": 0,
+          "abbreviation_signature": 880,
+          "first_last_token": 1070
+        },
+        "exclusive_strategy_coverage": {
+          "exact_name": 0,
+          "core_name": 0,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 2,
+          "phonetic": 0,
+          "city_token": 4,
+          "jurisdiction_token": 13,
+          "city_jurisdiction_name": 0,
+          "city_jurisdiction": 0,
+          "city_jurisdiction_year": 0,
+          "city_year": 1,
+          "jurisdiction_year": 2,
+          "incorporation_year": 0,
+          "year_suffix": 1,
+          "city_suffix": 0,
+          "jurisdiction_suffix": 0,
+          "city_jurisdiction_suffix": 6,
+          "address_exact": 0,
+          "address_bigram": 0,
+          "address_token": 0,
+          "abbreviation_signature": 3,
+          "first_last_token": 0
+        }
+      },
+      "validation": {
+        "gold_pairs": 335,
+        "covered_pairs": 325,
+        "missed_pairs": 10,
+        "recall": 0.9701492537313433,
+        "strategy_coverage": {
+          "exact_name": 244,
+          "core_name": 244,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 288,
+          "phonetic": 0,
+          "city_token": 196,
+          "jurisdiction_token": 259,
+          "city_jurisdiction_name": 164,
+          "city_jurisdiction": 3,
+          "city_jurisdiction_year": 74,
+          "city_year": 88,
+          "jurisdiction_year": 102,
+          "incorporation_year": 0,
+          "year_suffix": 95,
+          "city_suffix": 17,
+          "jurisdiction_suffix": 5,
+          "city_jurisdiction_suffix": 66,
+          "address_exact": 47,
+          "address_bigram": 47,
+          "address_token": 0,
+          "abbreviation_signature": 221,
+          "first_last_token": 272
+        },
+        "exclusive_strategy_coverage": {
+          "exact_name": 0,
+          "core_name": 0,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 1,
+          "phonetic": 0,
+          "city_token": 1,
+          "jurisdiction_token": 4,
+          "city_jurisdiction_name": 0,
+          "city_jurisdiction": 0,
+          "city_jurisdiction_year": 0,
+          "city_year": 0,
+          "jurisdiction_year": 0,
+          "incorporation_year": 0,
+          "year_suffix": 1,
+          "city_suffix": 0,
+          "jurisdiction_suffix": 0,
+          "city_jurisdiction_suffix": 2,
+          "address_exact": 0,
+          "address_bigram": 0,
+          "address_token": 0,
+          "abbreviation_signature": 2,
+          "first_last_token": 0
+        }
+      },
+      "runtime_seconds": 32.249740100000054,
+      "peak_process_rss_bytes": 1046974464,
+      "peak_process_rss_mib": 998.47265625,
+      "per_strategy_generation": {
+        "exact_name": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 22064,
+          "skipped_blocks": 0,
+          "potential_pairs": 24819,
+          "pairs_generated": 24819
+        },
+        "core_name": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 22066,
+          "skipped_blocks": 0,
+          "potential_pairs": 24822,
+          "pairs_generated": 24822
+        },
+        "token": {
+          "block_pair_limit": 2000,
+          "shared_blocks": 1029,
+          "skipped_blocks": 486,
+          "potential_pairs": 177936276,
+          "pairs_generated": 3722
+        },
+        "prefix": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 10942,
+          "skipped_blocks": 270,
+          "potential_pairs": 20411363,
+          "pairs_generated": 411181
+        },
+        "city_token": {
+          "block_pair_limit": 500,
+          "shared_blocks": 21102,
+          "skipped_blocks": 980,
+          "potential_pairs": 3213935,
+          "pairs_generated": 506769
+        },
+        "jurisdiction_token": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 5090,
+          "skipped_blocks": 572,
+          "potential_pairs": 15358653,
+          "pairs_generated": 531516
+        },
+        "city_jurisdiction_name": {
+          "block_pair_limit": 500,
+          "shared_blocks": 19901,
+          "skipped_blocks": 831,
+          "potential_pairs": 2704960,
+          "pairs_generated": 491787
+        },
+        "city_jurisdiction": {
+          "block_pair_limit": 40000,
+          "shared_blocks": 110,
+          "skipped_blocks": 59,
+          "potential_pairs": 36768229,
+          "pairs_generated": 189127
+        },
+        "city_jurisdiction_year": {
+          "block_pair_limit": 4000,
+          "shared_blocks": 4598,
+          "skipped_blocks": 0,
+          "potential_pairs": 201327,
+          "pairs_generated": 201327
+        },
+        "city_year": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 4712,
+          "skipped_blocks": 0,
+          "potential_pairs": 240247,
+          "pairs_generated": 240247
+        },
+        "jurisdiction_year": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 710,
+          "skipped_blocks": 0,
+          "potential_pairs": 1145011,
+          "pairs_generated": 1145011
+        },
+        "incorporation_year": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 71,
+          "skipped_blocks": 71,
+          "potential_pairs": 13487614,
+          "pairs_generated": 0
+        },
+        "year_suffix": {
+          "block_pair_limit": 4000,
+          "shared_blocks": 1066,
+          "skipped_blocks": 67,
+          "potential_pairs": 1087234,
+          "pairs_generated": 765914
+        },
+        "city_suffix": {
+          "block_pair_limit": 20000,
+          "shared_blocks": 537,
+          "skipped_blocks": 111,
+          "potential_pairs": 26494113,
+          "pairs_generated": 347361
+        },
+        "jurisdiction_suffix": {
+          "block_pair_limit": 20000,
+          "shared_blocks": 151,
+          "skipped_blocks": 20,
+          "potential_pairs": 97527039,
+          "pairs_generated": 9065
+        },
+        "city_jurisdiction_suffix": {
+          "block_pair_limit": 80000,
+          "shared_blocks": 515,
+          "skipped_blocks": 38,
+          "potential_pairs": 22271407,
+          "pairs_generated": 2994110
+        },
+        "address_exact": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 7462,
+          "skipped_blocks": 0,
+          "potential_pairs": 11056,
+          "pairs_generated": 11056
+        },
+        "address_bigram": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 4494,
+          "skipped_blocks": 264,
+          "potential_pairs": 32592431,
+          "pairs_generated": 283706
+        },
+        "address_token": {
+          "block_pair_limit": 500,
+          "shared_blocks": 475,
+          "skipped_blocks": 475,
+          "potential_pairs": 94969396,
+          "pairs_generated": 0
+        },
+        "abbreviation_signature": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 4033,
+          "skipped_blocks": 251,
+          "potential_pairs": 1093749,
+          "pairs_generated": 545485
+        },
+        "first_last_token": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 17105,
+          "skipped_blocks": 0,
+          "potential_pairs": 130796,
+          "pairs_generated": 130796
+        }
+      }
+    },
+    {
+      "name": "lean_complementary",
+      "description": "Combines removal of the two prior zero-yield blocks and two prior low-yield fuzzy blocks.",
+      "strategies": [
+        "exact_name",
+        "core_name",
+        "token",
+        "prefix",
+        "city_token",
+        "jurisdiction_token",
+        "city_jurisdiction_name",
+        "city_jurisdiction",
+        "city_jurisdiction_year",
+        "city_year",
+        "jurisdiction_year",
+        "year_suffix",
+        "city_suffix",
+        "jurisdiction_suffix",
+        "city_jurisdiction_suffix",
+        "address_exact",
+        "address_bigram",
+        "abbreviation_signature",
+        "first_last_token"
+      ],
+      "candidate_storage": "memory",
+      "candidate_pairs": 6639319,
+      "cartesian_pairs": 2500000000,
+      "candidate_reduction_percent": 99.73442724,
+      "development": {
+        "gold_pairs": 1314,
+        "covered_pairs": 1283,
+        "missed_pairs": 31,
+        "recall": 0.9764079147640792,
+        "strategy_coverage": {
+          "exact_name": 956,
+          "core_name": 956,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 1122,
+          "phonetic": 0,
+          "city_token": 790,
+          "jurisdiction_token": 1044,
+          "city_jurisdiction_name": 689,
+          "city_jurisdiction": 5,
+          "city_jurisdiction_year": 278,
+          "city_year": 325,
+          "jurisdiction_year": 437,
+          "incorporation_year": 0,
+          "year_suffix": 374,
+          "city_suffix": 57,
+          "jurisdiction_suffix": 22,
+          "city_jurisdiction_suffix": 287,
+          "address_exact": 273,
+          "address_bigram": 273,
+          "address_token": 0,
+          "abbreviation_signature": 880,
+          "first_last_token": 1070
+        },
+        "exclusive_strategy_coverage": {
+          "exact_name": 0,
+          "core_name": 0,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 2,
+          "phonetic": 0,
+          "city_token": 4,
+          "jurisdiction_token": 13,
+          "city_jurisdiction_name": 0,
+          "city_jurisdiction": 0,
+          "city_jurisdiction_year": 0,
+          "city_year": 1,
+          "jurisdiction_year": 2,
+          "incorporation_year": 0,
+          "year_suffix": 1,
+          "city_suffix": 0,
+          "jurisdiction_suffix": 0,
+          "city_jurisdiction_suffix": 6,
+          "address_exact": 0,
+          "address_bigram": 0,
+          "address_token": 0,
+          "abbreviation_signature": 3,
+          "first_last_token": 0
+        }
+      },
+      "validation": {
+        "gold_pairs": 335,
+        "covered_pairs": 325,
+        "missed_pairs": 10,
+        "recall": 0.9701492537313433,
+        "strategy_coverage": {
+          "exact_name": 244,
+          "core_name": 244,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 288,
+          "phonetic": 0,
+          "city_token": 196,
+          "jurisdiction_token": 259,
+          "city_jurisdiction_name": 164,
+          "city_jurisdiction": 3,
+          "city_jurisdiction_year": 74,
+          "city_year": 88,
+          "jurisdiction_year": 102,
+          "incorporation_year": 0,
+          "year_suffix": 95,
+          "city_suffix": 17,
+          "jurisdiction_suffix": 5,
+          "city_jurisdiction_suffix": 66,
+          "address_exact": 47,
+          "address_bigram": 47,
+          "address_token": 0,
+          "abbreviation_signature": 221,
+          "first_last_token": 272
+        },
+        "exclusive_strategy_coverage": {
+          "exact_name": 0,
+          "core_name": 0,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 1,
+          "phonetic": 0,
+          "city_token": 1,
+          "jurisdiction_token": 4,
+          "city_jurisdiction_name": 0,
+          "city_jurisdiction": 0,
+          "city_jurisdiction_year": 0,
+          "city_year": 0,
+          "jurisdiction_year": 0,
+          "incorporation_year": 0,
+          "year_suffix": 1,
+          "city_suffix": 0,
+          "jurisdiction_suffix": 0,
+          "city_jurisdiction_suffix": 2,
+          "address_exact": 0,
+          "address_bigram": 0,
+          "address_token": 0,
+          "abbreviation_signature": 2,
+          "first_last_token": 0
+        }
+      },
+      "runtime_seconds": 31.661868599941954,
+      "peak_process_rss_bytes": 1046097920,
+      "peak_process_rss_mib": 997.63671875,
+      "per_strategy_generation": {
+        "exact_name": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 22064,
+          "skipped_blocks": 0,
+          "potential_pairs": 24819,
+          "pairs_generated": 24819
+        },
+        "core_name": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 22066,
+          "skipped_blocks": 0,
+          "potential_pairs": 24822,
+          "pairs_generated": 24822
+        },
+        "token": {
+          "block_pair_limit": 2000,
+          "shared_blocks": 1029,
+          "skipped_blocks": 486,
+          "potential_pairs": 177936276,
+          "pairs_generated": 3722
+        },
+        "prefix": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 10942,
+          "skipped_blocks": 270,
+          "potential_pairs": 20411363,
+          "pairs_generated": 411181
+        },
+        "city_token": {
+          "block_pair_limit": 500,
+          "shared_blocks": 21102,
+          "skipped_blocks": 980,
+          "potential_pairs": 3213935,
+          "pairs_generated": 506769
+        },
+        "jurisdiction_token": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 5090,
+          "skipped_blocks": 572,
+          "potential_pairs": 15358653,
+          "pairs_generated": 531516
+        },
+        "city_jurisdiction_name": {
+          "block_pair_limit": 500,
+          "shared_blocks": 19901,
+          "skipped_blocks": 831,
+          "potential_pairs": 2704960,
+          "pairs_generated": 491787
+        },
+        "city_jurisdiction": {
+          "block_pair_limit": 40000,
+          "shared_blocks": 110,
+          "skipped_blocks": 59,
+          "potential_pairs": 36768229,
+          "pairs_generated": 189127
+        },
+        "city_jurisdiction_year": {
+          "block_pair_limit": 4000,
+          "shared_blocks": 4598,
+          "skipped_blocks": 0,
+          "potential_pairs": 201327,
+          "pairs_generated": 201327
+        },
+        "city_year": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 4712,
+          "skipped_blocks": 0,
+          "potential_pairs": 240247,
+          "pairs_generated": 240247
+        },
+        "jurisdiction_year": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 710,
+          "skipped_blocks": 0,
+          "potential_pairs": 1145011,
+          "pairs_generated": 1145011
+        },
+        "year_suffix": {
+          "block_pair_limit": 4000,
+          "shared_blocks": 1066,
+          "skipped_blocks": 67,
+          "potential_pairs": 1087234,
+          "pairs_generated": 765914
+        },
+        "city_suffix": {
+          "block_pair_limit": 20000,
+          "shared_blocks": 537,
+          "skipped_blocks": 111,
+          "potential_pairs": 26494113,
+          "pairs_generated": 347361
+        },
+        "jurisdiction_suffix": {
+          "block_pair_limit": 20000,
+          "shared_blocks": 151,
+          "skipped_blocks": 20,
+          "potential_pairs": 97527039,
+          "pairs_generated": 9065
+        },
+        "city_jurisdiction_suffix": {
+          "block_pair_limit": 80000,
+          "shared_blocks": 515,
+          "skipped_blocks": 38,
+          "potential_pairs": 22271407,
+          "pairs_generated": 2994110
+        },
+        "address_exact": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 7462,
+          "skipped_blocks": 0,
+          "potential_pairs": 11056,
+          "pairs_generated": 11056
+        },
+        "address_bigram": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 4494,
+          "skipped_blocks": 264,
+          "potential_pairs": 32592431,
+          "pairs_generated": 283706
+        },
+        "abbreviation_signature": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 4033,
+          "skipped_blocks": 251,
+          "potential_pairs": 1093749,
+          "pairs_generated": 545485
+        },
+        "first_last_token": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 17105,
+          "skipped_blocks": 0,
+          "potential_pairs": 130796,
+          "pairs_generated": 130796
+        }
+      }
+    },
+    {
+      "name": "sqlite_candidate_store",
+      "description": "All strategies with a disk-backed SQLite pair/provenance store instead of the Python dict.",
+      "strategies": [
+        "exact_name",
+        "core_name",
+        "token",
+        "char_ngram",
+        "prefix",
+        "phonetic",
+        "city_token",
+        "jurisdiction_token",
+        "city_jurisdiction_name",
+        "city_jurisdiction",
+        "city_jurisdiction_year",
+        "city_year",
+        "jurisdiction_year",
+        "incorporation_year",
+        "year_suffix",
+        "city_suffix",
+        "jurisdiction_suffix",
+        "city_jurisdiction_suffix",
+        "address_exact",
+        "address_bigram",
+        "address_token",
+        "abbreviation_signature",
+        "first_last_token"
+      ],
+      "candidate_storage": "sqlite",
+      "strategy_cap_factors": {},
+      "candidate_pairs": 6646159,
+      "cartesian_pairs": 2500000000,
+      "candidate_reduction_percent": 99.73415364,
+      "development": {
+        "gold_pairs": 1314,
+        "covered_pairs": 1283,
+        "missed_pairs": 31,
+        "recall": 0.9764079147640792,
+        "strategy_coverage": {
+          "exact_name": 956,
+          "core_name": 956,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 1122,
+          "phonetic": 0,
+          "city_token": 790,
+          "jurisdiction_token": 1044,
+          "city_jurisdiction_name": 689,
+          "city_jurisdiction": 5,
+          "city_jurisdiction_year": 278,
+          "city_year": 325,
+          "jurisdiction_year": 437,
+          "incorporation_year": 0,
+          "year_suffix": 374,
+          "city_suffix": 57,
+          "jurisdiction_suffix": 22,
+          "city_jurisdiction_suffix": 287,
+          "address_exact": 273,
+          "address_bigram": 273,
+          "address_token": 0,
+          "abbreviation_signature": 880,
+          "first_last_token": 1070
+        },
+        "exclusive_strategy_coverage": {
+          "exact_name": 0,
+          "core_name": 0,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 2,
+          "phonetic": 0,
+          "city_token": 4,
+          "jurisdiction_token": 13,
+          "city_jurisdiction_name": 0,
+          "city_jurisdiction": 0,
+          "city_jurisdiction_year": 0,
+          "city_year": 1,
+          "jurisdiction_year": 2,
+          "incorporation_year": 0,
+          "year_suffix": 1,
+          "city_suffix": 0,
+          "jurisdiction_suffix": 0,
+          "city_jurisdiction_suffix": 6,
+          "address_exact": 0,
+          "address_bigram": 0,
+          "address_token": 0,
+          "abbreviation_signature": 3,
+          "first_last_token": 0
+        }
+      },
+      "validation": {
+        "gold_pairs": 335,
+        "covered_pairs": 325,
+        "missed_pairs": 10,
+        "recall": 0.9701492537313433,
+        "strategy_coverage": {
+          "exact_name": 244,
+          "core_name": 244,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 288,
+          "phonetic": 0,
+          "city_token": 196,
+          "jurisdiction_token": 259,
+          "city_jurisdiction_name": 164,
+          "city_jurisdiction": 3,
+          "city_jurisdiction_year": 74,
+          "city_year": 88,
+          "jurisdiction_year": 102,
+          "incorporation_year": 0,
+          "year_suffix": 95,
+          "city_suffix": 17,
+          "jurisdiction_suffix": 5,
+          "city_jurisdiction_suffix": 66,
+          "address_exact": 47,
+          "address_bigram": 47,
+          "address_token": 0,
+          "abbreviation_signature": 221,
+          "first_last_token": 272
+        },
+        "exclusive_strategy_coverage": {
+          "exact_name": 0,
+          "core_name": 0,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 1,
+          "phonetic": 0,
+          "city_token": 1,
+          "jurisdiction_token": 4,
+          "city_jurisdiction_name": 0,
+          "city_jurisdiction": 0,
+          "city_jurisdiction_year": 0,
+          "city_year": 0,
+          "jurisdiction_year": 0,
+          "incorporation_year": 0,
+          "year_suffix": 1,
+          "city_suffix": 0,
+          "jurisdiction_suffix": 0,
+          "city_jurisdiction_suffix": 2,
+          "address_exact": 0,
+          "address_bigram": 0,
+          "address_token": 0,
+          "abbreviation_signature": 2,
+          "first_last_token": 0
+        }
+      },
+      "runtime_seconds": 58.36532139999326,
+      "peak_process_rss_bytes": 213315584,
+      "peak_process_rss_mib": 203.43359375,
+      "per_strategy_generation": {
+        "exact_name": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 22064,
+          "skipped_blocks": 0,
+          "potential_pairs": 24819,
+          "pairs_generated": 24819
+        },
+        "core_name": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 22066,
+          "skipped_blocks": 0,
+          "potential_pairs": 24822,
+          "pairs_generated": 24822
+        },
+        "token": {
+          "block_pair_limit": 2000,
+          "shared_blocks": 1029,
+          "skipped_blocks": 486,
+          "potential_pairs": 177936276,
+          "pairs_generated": 3722
+        },
+        "char_ngram": {
+          "block_pair_limit": 160,
+          "shared_blocks": 1568,
+          "skipped_blocks": 865,
+          "potential_pairs": 1710907843,
+          "pairs_generated": 6591
+        },
+        "prefix": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 10942,
+          "skipped_blocks": 270,
+          "potential_pairs": 20411363,
+          "pairs_generated": 411181
+        },
+        "phonetic": {
+          "block_pair_limit": 500,
+          "shared_blocks": 559,
+          "skipped_blocks": 375,
+          "potential_pairs": 194067974,
+          "pairs_generated": 2958
+        },
+        "city_token": {
+          "block_pair_limit": 500,
+          "shared_blocks": 21102,
+          "skipped_blocks": 980,
+          "potential_pairs": 3213935,
+          "pairs_generated": 506769
+        },
+        "jurisdiction_token": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 5090,
+          "skipped_blocks": 572,
+          "potential_pairs": 15358653,
+          "pairs_generated": 531516
+        },
+        "city_jurisdiction_name": {
+          "block_pair_limit": 500,
+          "shared_blocks": 19901,
+          "skipped_blocks": 831,
+          "potential_pairs": 2704960,
+          "pairs_generated": 491787
+        },
+        "city_jurisdiction": {
+          "block_pair_limit": 40000,
+          "shared_blocks": 110,
+          "skipped_blocks": 59,
+          "potential_pairs": 36768229,
+          "pairs_generated": 189127
+        },
+        "city_jurisdiction_year": {
+          "block_pair_limit": 4000,
+          "shared_blocks": 4598,
+          "skipped_blocks": 0,
+          "potential_pairs": 201327,
+          "pairs_generated": 201327
+        },
+        "city_year": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 4712,
+          "skipped_blocks": 0,
+          "potential_pairs": 240247,
+          "pairs_generated": 240247
+        },
+        "jurisdiction_year": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 710,
+          "skipped_blocks": 0,
+          "potential_pairs": 1145011,
+          "pairs_generated": 1145011
+        },
+        "incorporation_year": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 71,
+          "skipped_blocks": 71,
+          "potential_pairs": 13487614,
+          "pairs_generated": 0
+        },
+        "year_suffix": {
+          "block_pair_limit": 4000,
+          "shared_blocks": 1066,
+          "skipped_blocks": 67,
+          "potential_pairs": 1087234,
+          "pairs_generated": 765914
+        },
+        "city_suffix": {
+          "block_pair_limit": 20000,
+          "shared_blocks": 537,
+          "skipped_blocks": 111,
+          "potential_pairs": 26494113,
+          "pairs_generated": 347361
+        },
+        "jurisdiction_suffix": {
+          "block_pair_limit": 20000,
+          "shared_blocks": 151,
+          "skipped_blocks": 20,
+          "potential_pairs": 97527039,
+          "pairs_generated": 9065
+        },
+        "city_jurisdiction_suffix": {
+          "block_pair_limit": 80000,
+          "shared_blocks": 515,
+          "skipped_blocks": 38,
+          "potential_pairs": 22271407,
+          "pairs_generated": 2994110
+        },
+        "address_exact": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 7462,
+          "skipped_blocks": 0,
+          "potential_pairs": 11056,
+          "pairs_generated": 11056
+        },
+        "address_bigram": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 4494,
+          "skipped_blocks": 264,
+          "potential_pairs": 32592431,
+          "pairs_generated": 283706
+        },
+        "address_token": {
+          "block_pair_limit": 500,
+          "shared_blocks": 475,
+          "skipped_blocks": 475,
+          "potential_pairs": 94969396,
+          "pairs_generated": 0
+        },
+        "abbreviation_signature": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 4033,
+          "skipped_blocks": 251,
+          "potential_pairs": 1093749,
+          "pairs_generated": 545485
+        },
+        "first_last_token": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 17105,
+          "skipped_blocks": 0,
+          "potential_pairs": 130796,
+          "pairs_generated": 130796
+        }
+      }
+    },
+    {
+      "name": "geography_fanout",
+      "description": "Lean strategy set with higher bounded fanout for city/jurisdiction/legal-suffix blocks; development miss analysis motivated the predeclared test.",
+      "strategies": [
+        "exact_name",
+        "core_name",
+        "token",
+        "prefix",
+        "city_token",
+        "jurisdiction_token",
+        "city_jurisdiction_name",
+        "city_jurisdiction",
+        "city_jurisdiction_year",
+        "city_year",
+        "jurisdiction_year",
+        "year_suffix",
+        "city_suffix",
+        "jurisdiction_suffix",
+        "city_jurisdiction_suffix",
+        "address_exact",
+        "address_bigram",
+        "abbreviation_signature",
+        "first_last_token"
+      ],
+      "candidate_storage": "sqlite",
+      "strategy_cap_factors": {
+        "city_jurisdiction": 80.0,
+        "city_jurisdiction_suffix": 80.0,
+        "city_suffix": 30.0,
+        "jurisdiction_suffix": 30.0
+      },
+      "candidate_pairs": 9628832,
+      "cartesian_pairs": 2500000000,
+      "candidate_reduction_percent": 99.61484672,
+      "development": {
+        "gold_pairs": 1314,
+        "covered_pairs": 1286,
+        "missed_pairs": 28,
+        "recall": 0.9786910197869102,
+        "strategy_coverage": {
+          "exact_name": 956,
+          "core_name": 956,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 1122,
+          "phonetic": 0,
+          "city_token": 790,
+          "jurisdiction_token": 1044,
+          "city_jurisdiction_name": 689,
+          "city_jurisdiction": 125,
+          "city_jurisdiction_year": 278,
+          "city_year": 325,
+          "jurisdiction_year": 437,
+          "incorporation_year": 0,
+          "year_suffix": 374,
+          "city_suffix": 261,
+          "jurisdiction_suffix": 22,
+          "city_jurisdiction_suffix": 390,
+          "address_exact": 273,
+          "address_bigram": 273,
+          "address_token": 0,
+          "abbreviation_signature": 880,
+          "first_last_token": 1070
+        },
+        "exclusive_strategy_coverage": {
+          "exact_name": 0,
+          "core_name": 0,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 2,
+          "phonetic": 0,
+          "city_token": 4,
+          "jurisdiction_token": 13,
+          "city_jurisdiction_name": 0,
+          "city_jurisdiction": 0,
+          "city_jurisdiction_year": 0,
+          "city_year": 1,
+          "jurisdiction_year": 2,
+          "incorporation_year": 0,
+          "year_suffix": 1,
+          "city_suffix": 1,
+          "jurisdiction_suffix": 0,
+          "city_jurisdiction_suffix": 3,
+          "address_exact": 0,
+          "address_bigram": 0,
+          "address_token": 0,
+          "abbreviation_signature": 2,
+          "first_last_token": 0
+        }
+      },
+      "validation": {
+        "gold_pairs": 335,
+        "covered_pairs": 326,
+        "missed_pairs": 9,
+        "recall": 0.9731343283582089,
+        "strategy_coverage": {
+          "exact_name": 244,
+          "core_name": 244,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 288,
+          "phonetic": 0,
+          "city_token": 196,
+          "jurisdiction_token": 259,
+          "city_jurisdiction_name": 164,
+          "city_jurisdiction": 33,
+          "city_jurisdiction_year": 74,
+          "city_year": 88,
+          "jurisdiction_year": 102,
+          "incorporation_year": 0,
+          "year_suffix": 95,
+          "city_suffix": 62,
+          "jurisdiction_suffix": 5,
+          "city_jurisdiction_suffix": 86,
+          "address_exact": 47,
+          "address_bigram": 47,
+          "address_token": 0,
+          "abbreviation_signature": 221,
+          "first_last_token": 272
+        },
+        "exclusive_strategy_coverage": {
+          "exact_name": 0,
+          "core_name": 0,
+          "token": 0,
+          "char_ngram": 0,
+          "prefix": 1,
+          "phonetic": 0,
+          "city_token": 1,
+          "jurisdiction_token": 4,
+          "city_jurisdiction_name": 0,
+          "city_jurisdiction": 0,
+          "city_jurisdiction_year": 0,
+          "city_year": 0,
+          "jurisdiction_year": 0,
+          "incorporation_year": 0,
+          "year_suffix": 1,
+          "city_suffix": 1,
+          "jurisdiction_suffix": 0,
+          "city_jurisdiction_suffix": 0,
+          "address_exact": 0,
+          "address_bigram": 0,
+          "address_token": 0,
+          "abbreviation_signature": 2,
+          "first_last_token": 0
+        }
+      },
+      "runtime_seconds": 75.45893640001304,
+      "peak_process_rss_bytes": 214188032,
+      "peak_process_rss_mib": 204.265625,
+      "per_strategy_generation": {
+        "exact_name": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 22064,
+          "skipped_blocks": 0,
+          "potential_pairs": 24819,
+          "pairs_generated": 24819
+        },
+        "core_name": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 22066,
+          "skipped_blocks": 0,
+          "potential_pairs": 24822,
+          "pairs_generated": 24822
+        },
+        "token": {
+          "block_pair_limit": 2000,
+          "shared_blocks": 1029,
+          "skipped_blocks": 486,
+          "potential_pairs": 177936276,
+          "pairs_generated": 3722
+        },
+        "prefix": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 10942,
+          "skipped_blocks": 270,
+          "potential_pairs": 20411363,
+          "pairs_generated": 411181
+        },
+        "city_token": {
+          "block_pair_limit": 500,
+          "shared_blocks": 21102,
+          "skipped_blocks": 980,
+          "potential_pairs": 3213935,
+          "pairs_generated": 506769
+        },
+        "jurisdiction_token": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 5090,
+          "skipped_blocks": 572,
+          "potential_pairs": 15358653,
+          "pairs_generated": 531516
+        },
+        "city_jurisdiction_name": {
+          "block_pair_limit": 500,
+          "shared_blocks": 19901,
+          "skipped_blocks": 831,
+          "potential_pairs": 2704960,
+          "pairs_generated": 491787
+        },
+        "city_jurisdiction": {
+          "block_pair_limit": 160000,
+          "shared_blocks": 110,
+          "skipped_blocks": 42,
+          "potential_pairs": 36768229,
+          "pairs_generated": 2277289
+        },
+        "city_jurisdiction_year": {
+          "block_pair_limit": 4000,
+          "shared_blocks": 4598,
+          "skipped_blocks": 0,
+          "potential_pairs": 201327,
+          "pairs_generated": 201327
+        },
+        "city_year": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 4712,
+          "skipped_blocks": 0,
+          "potential_pairs": 240247,
+          "pairs_generated": 240247
+        },
+        "jurisdiction_year": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 710,
+          "skipped_blocks": 0,
+          "potential_pairs": 1145011,
+          "pairs_generated": 1145011
+        },
+        "year_suffix": {
+          "block_pair_limit": 4000,
+          "shared_blocks": 1066,
+          "skipped_blocks": 67,
+          "potential_pairs": 1087234,
+          "pairs_generated": 765914
+        },
+        "city_suffix": {
+          "block_pair_limit": 60000,
+          "shared_blocks": 537,
+          "skipped_blocks": 53,
+          "potential_pairs": 26494113,
+          "pairs_generated": 2492297
+        },
+        "jurisdiction_suffix": {
+          "block_pair_limit": 60000,
+          "shared_blocks": 151,
+          "skipped_blocks": 20,
+          "potential_pairs": 97527039,
+          "pairs_generated": 9065
+        },
+        "city_jurisdiction_suffix": {
+          "block_pair_limit": 160000,
+          "shared_blocks": 515,
+          "skipped_blocks": 23,
+          "potential_pairs": 22271407,
+          "pairs_generated": 4630489
+        },
+        "address_exact": {
+          "block_pair_limit": 8000,
+          "shared_blocks": 7462,
+          "skipped_blocks": 0,
+          "potential_pairs": 11056,
+          "pairs_generated": 11056
+        },
+        "address_bigram": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 4494,
+          "skipped_blocks": 264,
+          "potential_pairs": 32592431,
+          "pairs_generated": 283706
+        },
+        "abbreviation_signature": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 4033,
+          "skipped_blocks": 251,
+          "potential_pairs": 1093749,
+          "pairs_generated": 545485
+        },
+        "first_last_token": {
+          "block_pair_limit": 1000,
+          "shared_blocks": 17105,
+          "skipped_blocks": 0,
+          "potential_pairs": 130796,
+          "pairs_generated": 130796
+        }
+      }
+    }
+  ],
+  "selected_experiment": "geography_fanout",
+  "selected_development_candidate_recall": 0.9786910197869102,
+  "selected_validation_candidate_recall": 0.9731343283582089
+}

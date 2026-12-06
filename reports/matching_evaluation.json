@@ -1,0 +1,91 @@
+{
+  "data": {
+    "register_a_records": 50000,
+    "register_b_records": 50000,
+    "development_positive_pairs": 1314,
+    "validation_positive_pairs": 335,
+    "development_sample_a_records": 1962,
+    "validation_sample_a_records": 538,
+    "development_explicit_unmatched_a": 705,
+    "validation_explicit_unmatched_a": 215
+  },
+  "split": "Deterministic connected-component split from reconciler.blocking.split_sample_key; A and B endpoints do not cross partitions.",
+  "candidate_generation": {
+    "max_pairs_per_block": 2000,
+    "storage": "memory",
+    "full_candidate_pairs": 6646159,
+    "development_sample_a_candidate_pairs_scored": 259563,
+    "validation_sample_a_candidate_pairs_scored": 67018
+  },
+  "model_method": "Three fixed, transparent weighted feature sets are compared. Development selects the model and threshold by pairwise F1, then precision, then higher threshold. No fitted coefficients or validation-guided changes are used.",
+  "registry_reference_usage": "Excluded: exact nonmissing registry_ref equality was observed in 0 of 1,649 labeled positive pairs.",
+  "development_approaches": {
+    "balanced": {
+      "threshold": 2.8028817579295504,
+      "metrics": {
+        "true_positives": 1043,
+        "false_positives": 51,
+        "false_negatives": 271,
+        "predicted_pairs": 1094,
+        "gold_pairs": 1314,
+        "precision": 0.953382084095064,
+        "recall": 0.7937595129375952,
+        "f1": 0.8662790697674418
+      },
+      "weight_set": "balanced",
+      "independent_evidence_gate": true
+    },
+    "name_forward": {
+      "threshold": 2.923037042508354,
+      "metrics": {
+        "true_positives": 1057,
+        "false_positives": 46,
+        "false_negatives": 257,
+        "predicted_pairs": 1103,
+        "gold_pairs": 1314,
+        "precision": 0.958295557570263,
+        "recall": 0.80441400304414,
+        "f1": 0.8746379809681424
+      },
+      "weight_set": "name_forward",
+      "independent_evidence_gate": true
+    },
+    "context_forward": {
+      "threshold": 3.441794112344283,
+      "metrics": {
+        "true_positives": 1018,
+        "false_positives": 39,
+        "false_negatives": 296,
+        "predicted_pairs": 1057,
+        "gold_pairs": 1314,
+        "precision": 0.9631031220435194,
+        "recall": 0.7747336377473364,
+        "f1": 0.8587094053142135
+      },
+      "weight_set": "context_forward",
+      "independent_evidence_gate": true
+    }
+  },
+  "selected_approach": "name_forward",
+  "selected_threshold": 2.923037042508354,
+  "validation_metrics": {
+    "true_positives": 257,
+    "false_positives": 15,
+    "false_negatives": 78,
+    "predicted_pairs": 272,
+    "gold_pairs": 335,
+    "precision": 0.9448529411764706,
+    "recall": 0.7671641791044777,
+    "f1": 0.8467874794069193
+  },
+  "runtime_seconds_generation_and_sample_scoring": 62.22356459998991,
+  "runtime_seconds_feature_extraction_for_sample_candidates": 17.05179898114875,
+  "evaluation_assumption": "Pairwise precision treats an unlisted B pair as negative only for sampled A records classified by sample_key. This is valid only if the positive links are exhaustive for each matched sampled A; unlisted pairs elsewhere in the registries are not treated as negatives.",
+  "evaluation_caveats": [
+    "Validation endpoints are disjoint from development by connected component.",
+    "Threshold selection and model choice use development labels only.",
+    "Reported precision, recall, and F1 describe candidate pairs for sampled A records under the stated exhaustive-key assumption; they do not establish population-wide performance.",
+    "The engine does not use sample_key at inference time."
+  ],
+  "validation_used_for_model_selection": false
+}

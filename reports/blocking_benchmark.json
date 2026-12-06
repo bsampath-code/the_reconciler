@@ -1,0 +1,307 @@
+{
+  "inputs": {
+    "register_a_records": 50000,
+    "register_b_records": 50000,
+    "sample_key_rows": 2569,
+    "positive_match_pairs": 1649,
+    "explicit_unmatched_a_records": 920,
+    "development_positive_pairs": 1314,
+    "validation_positive_pairs": 335,
+    "development_unmatched_a_records": 705,
+    "validation_unmatched_a_records": 215,
+    "development_groups": 1961,
+    "validation_groups": 537,
+    "split_seed": "solvendo-problem-a-v1",
+    "split_method": "SHA-256 deterministic assignment of bipartite connected components; explicitly unmatched IDs are singleton or endpoint-attached groups."
+  },
+  "selection_method": "Highest development candidate recall; among equal-recall configurations select the fewest candidate pairs. Validation labels are read only for the final selected configuration.",
+  "configuration_sweep": [
+    {
+      "max_pairs_per_block": 250,
+      "total_candidate_pairs": 530523,
+      "cartesian_pair_space": 98100000,
+      "candidate_ratio": 0.005407981651376147,
+      "candidate_reduction_ratio": 0.9945920183486239,
+      "candidate_reduction_percent": 99.45920183486238,
+      "development_candidate_recall": {
+        "gold_pairs": 1314,
+        "covered_pairs": 1292,
+        "missed_pairs": 22,
+        "recall": 0.9832572298325722
+      },
+      "generation_runtime_seconds": 7.319267799961381
+    },
+    {
+      "max_pairs_per_block": 500,
+      "total_candidate_pairs": 797249,
+      "cartesian_pair_space": 98100000,
+      "candidate_ratio": 0.008126901121304791,
+      "candidate_reduction_ratio": 0.9918730988786952,
+      "candidate_reduction_percent": 99.18730988786952,
+      "development_candidate_recall": {
+        "gold_pairs": 1314,
+        "covered_pairs": 1297,
+        "missed_pairs": 17,
+        "recall": 0.987062404870624
+      },
+      "generation_runtime_seconds": 8.283834900008515
+    },
+    {
+      "max_pairs_per_block": 1000,
+      "total_candidate_pairs": 1105759,
+      "cartesian_pair_space": 98100000,
+      "candidate_ratio": 0.011271753312945974,
+      "candidate_reduction_ratio": 0.9887282466870541,
+      "candidate_reduction_percent": 98.8728246687054,
+      "development_candidate_recall": {
+        "gold_pairs": 1314,
+        "covered_pairs": 1300,
+        "missed_pairs": 14,
+        "recall": 0.989345509893455
+      },
+      "generation_runtime_seconds": 9.296644499991089
+    },
+    {
+      "max_pairs_per_block": 2000,
+      "total_candidate_pairs": 1447196,
+      "cartesian_pair_space": 98100000,
+      "candidate_ratio": 0.014752252803261978,
+      "candidate_reduction_ratio": 0.985247747196738,
+      "candidate_reduction_percent": 98.5247747196738,
+      "development_candidate_recall": {
+        "gold_pairs": 1314,
+        "covered_pairs": 1301,
+        "missed_pairs": 13,
+        "recall": 0.9901065449010654
+      },
+      "generation_runtime_seconds": 13.494505700073205
+    }
+  ],
+  "selected_max_pairs_per_block": 2000,
+  "selected_configuration": {
+    "total_candidate_pairs": 6646159,
+    "cartesian_pair_space": 2500000000,
+    "candidate_ratio": 0.0026584636,
+    "candidate_reduction_ratio": 0.9973415364,
+    "candidate_reduction_percent": 99.73415364,
+    "development_candidate_recall": {
+      "gold_pairs": 1314,
+      "covered_pairs": 1301,
+      "missed_pairs": 13,
+      "recall": 0.9901065449010654
+    },
+    "validation_candidate_recall": {
+      "gold_pairs": 335,
+      "covered_pairs": 325,
+      "missed_pairs": 10,
+      "recall": 0.9701492537313433
+    },
+    "all_labeled_pair_candidate_recall": {
+      "gold_pairs": 1649,
+      "covered_pairs": 1608,
+      "missed_pairs": 41,
+      "recall": 0.9751364463311097
+    },
+    "generation_runtime_seconds": 62.557185099925846,
+    "peak_process_rss_bytes": 1053794304,
+    "peak_process_rss_mib": 1004.9765625,
+    "memory_note": "Peak process resident set for the whole benchmark process, including CSV inputs, dev sweep, and full candidate generation.",
+    "per_strategy": {
+      "exact_name": {
+        "block_pair_limit": 8000,
+        "shared_blocks": 22064,
+        "skipped_blocks": 0,
+        "potential_pairs": 24819,
+        "pairs_generated": 24819
+      },
+      "core_name": {
+        "block_pair_limit": 8000,
+        "shared_blocks": 22066,
+        "skipped_blocks": 0,
+        "potential_pairs": 24822,
+        "pairs_generated": 24822
+      },
+      "token": {
+        "block_pair_limit": 2000,
+        "shared_blocks": 1029,
+        "skipped_blocks": 486,
+        "potential_pairs": 177936276,
+        "pairs_generated": 3722
+      },
+      "char_ngram": {
+        "block_pair_limit": 160,
+        "shared_blocks": 1568,
+        "skipped_blocks": 865,
+        "potential_pairs": 1710907843,
+        "pairs_generated": 6591
+      },
+      "prefix": {
+        "block_pair_limit": 1000,
+        "shared_blocks": 10942,
+        "skipped_blocks": 270,
+        "potential_pairs": 20411363,
+        "pairs_generated": 411181
+      },
+      "phonetic": {
+        "block_pair_limit": 500,
+        "shared_blocks": 559,
+        "skipped_blocks": 375,
+        "potential_pairs": 194067974,
+        "pairs_generated": 2958
+      },
+      "city_token": {
+        "block_pair_limit": 500,
+        "shared_blocks": 21102,
+        "skipped_blocks": 980,
+        "potential_pairs": 3213935,
+        "pairs_generated": 506769
+      },
+      "jurisdiction_token": {
+        "block_pair_limit": 1000,
+        "shared_blocks": 5090,
+        "skipped_blocks": 572,
+        "potential_pairs": 15358653,
+        "pairs_generated": 531516
+      },
+      "city_jurisdiction_name": {
+        "block_pair_limit": 500,
+        "shared_blocks": 19901,
+        "skipped_blocks": 831,
+        "potential_pairs": 2704960,
+        "pairs_generated": 491787
+      },
+      "city_jurisdiction": {
+        "block_pair_limit": 40000,
+        "shared_blocks": 110,
+        "skipped_blocks": 59,
+        "potential_pairs": 36768229,
+        "pairs_generated": 189127
+      },
+      "city_jurisdiction_year": {
+        "block_pair_limit": 4000,
+        "shared_blocks": 4598,
+        "skipped_blocks": 0,
+        "potential_pairs": 201327,
+        "pairs_generated": 201327
+      },
+      "city_year": {
+        "block_pair_limit": 8000,
+        "shared_blocks": 4712,
+        "skipped_blocks": 0,
+        "potential_pairs": 240247,
+        "pairs_generated": 240247
+      },
+      "jurisdiction_year": {
+        "block_pair_limit": 8000,
+        "shared_blocks": 710,
+        "skipped_blocks": 0,
+        "potential_pairs": 1145011,
+        "pairs_generated": 1145011
+      },
+      "incorporation_year": {
+        "block_pair_limit": 1000,
+        "shared_blocks": 71,
+        "skipped_blocks": 71,
+        "potential_pairs": 13487614,
+        "pairs_generated": 0
+      },
+      "year_suffix": {
+        "block_pair_limit": 4000,
+        "shared_blocks": 1066,
+        "skipped_blocks": 67,
+        "potential_pairs": 1087234,
+        "pairs_generated": 765914
+      },
+      "city_suffix": {
+        "block_pair_limit": 20000,
+        "shared_blocks": 537,
+        "skipped_blocks": 111,
+        "potential_pairs": 26494113,
+        "pairs_generated": 347361
+      },
+      "jurisdiction_suffix": {
+        "block_pair_limit": 20000,
+        "shared_blocks": 151,
+        "skipped_blocks": 20,
+        "potential_pairs": 97527039,
+        "pairs_generated": 9065
+      },
+      "city_jurisdiction_suffix": {
+        "block_pair_limit": 80000,
+        "shared_blocks": 515,
+        "skipped_blocks": 38,
+        "potential_pairs": 22271407,
+        "pairs_generated": 2994110
+      },
+      "address_exact": {
+        "block_pair_limit": 8000,
+        "shared_blocks": 7462,
+        "skipped_blocks": 0,
+        "potential_pairs": 11056,
+        "pairs_generated": 11056
+      },
+      "address_bigram": {
+        "block_pair_limit": 1000,
+        "shared_blocks": 4494,
+        "skipped_blocks": 264,
+        "potential_pairs": 32592431,
+        "pairs_generated": 283706
+      },
+      "address_token": {
+        "block_pair_limit": 500,
+        "shared_blocks": 475,
+        "skipped_blocks": 475,
+        "potential_pairs": 94969396,
+        "pairs_generated": 0
+      },
+      "abbreviation_signature": {
+        "block_pair_limit": 1000,
+        "shared_blocks": 4033,
+        "skipped_blocks": 251,
+        "potential_pairs": 1093749,
+        "pairs_generated": 545485
+      },
+      "first_last_token": {
+        "block_pair_limit": 1000,
+        "shared_blocks": 17105,
+        "skipped_blocks": 0,
+        "potential_pairs": 130796,
+        "pairs_generated": 130796
+      }
+    }
+  },
+  "candidate_generation": {
+    "strategies": [
+      "exact_name",
+      "core_name",
+      "token",
+      "char_ngram",
+      "prefix",
+      "phonetic",
+      "city_token",
+      "jurisdiction_token",
+      "city_jurisdiction_name",
+      "city_jurisdiction",
+      "city_jurisdiction_year",
+      "city_year",
+      "jurisdiction_year",
+      "incorporation_year",
+      "year_suffix",
+      "city_suffix",
+      "jurisdiction_suffix",
+      "city_jurisdiction_suffix",
+      "address_exact",
+      "address_bigram",
+      "address_token",
+      "abbreviation_signature",
+      "first_last_token"
+    ],
+    "provenance": "Each output pair contains the sorted set of strategies that generated it.",
+    "block_limit": "A shared block is skipped only when its A\u00d7B fanout exceeds the selected cap. Other independent blocks can still generate the pair."
+  },
+  "evaluation_caveats": [
+    "Candidate recall counts only labeled positive pairs; unmatched sampled A records are not pairwise recall cases.",
+    "The labeled pairs are split by connected component so no endpoint appears in both development and validation.",
+    "Candidate recall is not precision: non-key pairs are not assumed to be false matches."
+  ]
+}
