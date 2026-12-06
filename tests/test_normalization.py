@@ -54,16 +54,16 @@ class CompanyNameTests(unittest.TestCase):
 
     def test_legal_forms_are_retained_canonically_and_removed_in_core(self):
         examples = (
-            ("SyntheticFixture Industries Ltd.", "SyntheticFixture industries limited", "SyntheticFixture industries"),
-            ("SyntheticFixture Industries Limited", "SyntheticFixture industries limited", "SyntheticFixture industries"),
-            ("SyntheticFixture Industries Incorporated", "SyntheticFixture industries incorporated", "SyntheticFixture industries"),
-            ("SyntheticFixture Industries Inc", "SyntheticFixture industries incorporated", "SyntheticFixture industries"),
-            ("SyntheticFixture Industries Corp.", "SyntheticFixture industries corporation", "SyntheticFixture industries"),
-            ("SyntheticFixture Industries Corporation", "SyntheticFixture industries corporation", "SyntheticFixture industries"),
-            ("SyntheticFixture Holdings Pvt Ltd", "SyntheticFixture holdings private limited", "SyntheticFixture holdings"),
-            ("SyntheticFixture Holdings Pte. Ltd.", "SyntheticFixture holdings private limited", "SyntheticFixture holdings"),
-            ("SyntheticFixture Holdings Aktiengesellschaft", "SyntheticFixture holdings ag", "SyntheticFixture holdings"),
-            ("SyntheticFixture Holdings Ltda", "SyntheticFixture holdings limited", "SyntheticFixture holdings"),
+            ("SyntheticFixture Industries Ltd.", "syntheticfixture industries limited", "syntheticfixture industries"),
+            ("SyntheticFixture Industries Limited", "syntheticfixture industries limited", "syntheticfixture industries"),
+            ("SyntheticFixture Industries Incorporated", "syntheticfixture industries incorporated", "syntheticfixture industries"),
+            ("SyntheticFixture Industries Inc", "syntheticfixture industries incorporated", "syntheticfixture industries"),
+            ("SyntheticFixture Industries Corp.", "syntheticfixture industries corporation", "syntheticfixture industries"),
+            ("SyntheticFixture Industries Corporation", "syntheticfixture industries corporation", "syntheticfixture industries"),
+            ("SyntheticFixture Holdings Pvt Ltd", "syntheticfixture holdings private limited", "syntheticfixture holdings"),
+            ("SyntheticFixture Holdings Pte. Ltd.", "syntheticfixture holdings private limited", "syntheticfixture holdings"),
+            ("SyntheticFixture Holdings Aktiengesellschaft", "syntheticfixture holdings ag", "syntheticfixture holdings"),
+            ("SyntheticFixture Holdings Ltda", "syntheticfixture holdings limited", "syntheticfixture holdings"),
         )
         for raw, normalized, core in examples:
             with self.subTest(raw=raw):
@@ -78,7 +78,7 @@ class CompanyNameTests(unittest.TestCase):
         self.assertEqual(normalize_company_name("Straße S.A."), "strasse sa")
 
     def test_preserves_meaningful_words_and_does_not_fuzzy_correct_typos(self):
-        self.assertEqual(core_company_name("SyntheticFixture Holdings Limited"), "SyntheticFixture holdings")
+        self.assertEqual(core_company_name("SyntheticFixture Holdings Limited"), "syntheticfixture holdings")
         self.assertNotEqual(
             core_company_name("SampleZeta Sons Infrastructure Limited"),
             core_company_name("SampleZeta Sons Infrastruucture Pvt Limited"),
@@ -174,8 +174,8 @@ class RecordAPItests(unittest.TestCase):
         self.assertEqual(raw, before)
         self.assertEqual(result["original_values"], before)
         self.assertEqual(result["name"], raw["name"])
-        self.assertEqual(result["normalized_name"], "SampleAlpha international glass sa")
-        self.assertEqual(result["core_name"], "SampleAlpha international glass")
+        self.assertEqual(result["normalized_name"], "samplealpha international glass sa")
+        self.assertEqual(result["core_name"], "samplealpha international glass")
         self.assertIsNone(result["normalized_city"])
         self.assertEqual(result["normalized_jurisdiction"], "GB")
         self.assertEqual(result["incorporated_date"].value, "1957")
