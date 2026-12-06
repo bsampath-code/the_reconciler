@@ -26,6 +26,9 @@ jobs:
           python -m compileall -q reconciler evaluation analysis benchmarks
           tests data/check_format.py scripts
 
+      - name: Check POSIX runner syntax
+        run: sh -n run.sh
+
       - name: Run dataset-free unit tests
         run: python -m unittest discover -s tests -v
 

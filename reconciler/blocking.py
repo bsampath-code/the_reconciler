@@ -165,9 +165,10 @@ def _resolve_city(value: Any, address: Any, city_vocabulary: set[str]) -> str | 
 
 def _prepare(record: Mapping[str, Any], city_vocabulary: set[str]) -> _PreparedRecord:
     raw_id = record.get("record_id")
-    if is_missing_value(raw_id):
+    if raw_id is None or not str(raw_id).strip():
         raise ValueError("Every record must have a nonmissing record_id")
-    record_id = str(raw_id).strip()
+    # IDs are opaque identifiers: retain their CSV text exactly for output.
+    record_id = str(raw_id)
     norm_name = normalize_company_name(record.get("name"))
     core = core_company_name(record.get("name"))
     core_tokens = tuple(core.split()) if core else ()

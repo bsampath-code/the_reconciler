@@ -234,9 +234,10 @@ class FeatureExtractor:
         prepared = {}
         for record in records:
             raw_id = record.get("record_id")
-            if is_missing_value(raw_id):
+            if raw_id is None or not str(raw_id).strip():
                 raise ValueError("Every feature record must have a nonmissing record_id")
-            record_id = str(raw_id).strip()
+            # Keep ID keys byte-for-byte consistent with the source CSV text.
+            record_id = str(raw_id)
             if record_id in prepared:
                 raise ValueError(f"Duplicate record_id in feature context: {record_id}")
             normalized = normalize_company_name(record.get("name"))

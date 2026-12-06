@@ -81,10 +81,10 @@ python --version
 Place the two authorized registry inputs at `data/register_a.csv` and `data/register_b.csv` locally. They remain ignored by Git.
 
 ```sh
-sh run.sh
+./run.sh data/register_a.csv data/register_b.csv matches.csv
 ```
 
-The command writes `matches.csv` in the project root. Each output line contains `a_record_id,b_record_id`, with no header. The output contains record identifiers and should be handled as sensitive derived data. For evaluation, use the supplied evaluation utilities only in a controlled local environment; they require `sample_key.csv`, which is also ignored.
+The runner accepts exactly three positional paths: register A, register B, and output. It writes a headerless CSV with exactly the original A and B record IDs per line; it emits no scores. Summary logs go to stderr. It does not impose a one-to-one assignment, because the supplied labels include repeated endpoints (66 A and 2 B endpoints have multiple positive links). The output contains record identifiers and should be handled as sensitive derived data. For evaluation, use the supplied evaluation utilities only in a controlled local environment; they require `sample_key.csv`, which is also ignored.
 
 To run dataset-free tests and static checks:
 
